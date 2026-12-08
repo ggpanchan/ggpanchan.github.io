@@ -929,6 +929,10 @@ section { padding: 5rem 3rem; }
 
 
 /* ===== PORTABLE EMISSOMETER MODAL REFINEMENT ===== */
+.p1-chart { background: #fff !important; }
+.p1-sub { display: block; color: var(--acc-bright); font-size: .82em; font-weight: 600; margin-top: .3rem; }
+.p1-results { margin-top: 1.2rem; grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 768px) { .p1-results { grid-template-columns: 1fr; } }
 .emiss-modal-box { max-width: 1180px; }
 .emiss-design-stack { display: grid; gap: 1.35rem; margin-top: 1.1rem; }
 .emiss-design-row { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(290px, .82fr); gap: 1.25rem; align-items: stretch; background: var(--card); border: 1px solid var(--brd); border-radius: 14px; padding: 1.15rem; transition: border-color .3s, background .3s, transform .3s; }
@@ -1403,14 +1407,13 @@ nav { background: rgba(11, 11, 15, .72); }
       </div>
     </div>
 
-    <div class="proj-card" onclick="openM('nist')">
-      <div class="proj-card-imgwrap light"><img class="proj-card-img" src="images/nist-xbar-s.jpg" alt="X-bar and S chart of pin diameter by machine"></div>
+    <div class="proj-card" onclick="openM('p1')">
+      <div class="proj-card-imgwrap light"><img class="proj-card-img" src="images/p1-xbar-r.jpg" alt="Minitab X-bar and R chart of guide-pin bore diameter over one month"></div>
       <div class="proj-card-body">
-        <div class="proj-card-title">Measurement System Analysis and Process Capability Study</div>
-        <div class="proj-card-field">Quality Engineering · Public NIST Data</div>
-        <div class="proj-card-desc">Crossed Gage R&amp;R, X-bar and S charts and capability analysis in Minitab on two public NIST datasets.</div>
-        <div class="proj-tags"><span>Minitab</span><span>Gage R&amp;R</span><span>SPC</span><span>Cp and Cpk</span></div>
-        <div class="proj-links"><a class="proj-link" href="https://www.itl.nist.gov/div898/handbook/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Dataset source ↗</a></div>
+        <div class="proj-card-title">Blind Supplier SPC and Gage R&amp;R Study<span class="p1-sub">Tesla Model 3 Rear Caliper Bracket &middot; P/N 8008212-00-A</span></div>
+        <div class="proj-card-field">Quality Engineering · Supplier Quality</div>
+        <div class="proj-card-desc">Judged a supplier&rsquo;s bore gauge and process from their data alone and found all 5 hidden process faults with the correct root cause.</div>
+        <div class="proj-tags"><span>Minitab</span><span>Gage R&amp;R</span><span>SPC</span><span>Regression</span><span>Pp and Ppk</span></div>
       </div>
     </div>
 
@@ -1515,52 +1518,74 @@ nav { background: rgba(11, 11, 15, .72); }
   </div>
 </div>
 
-<div class="modal" id="m-nist">
-  <div class="modal-box">
-    <button class="modal-x" onclick="closeM('nist')" aria-label="Close">&times;</button>
-    <div class="modal-imgs">
-      <img class="light" src="images/nist-grr.jpg" alt="Gage R&amp;R variance components and gage evaluation">
-      <img class="light" src="images/nist-xbar-s.jpg" alt="X-bar and S chart of pin diameter by machine">
-    </div>
+<div class="modal" id="m-p1">
+  <div class="modal-box emiss-modal-box">
+    <button class="modal-x" onclick="closeM('p1')" aria-label="Close">&times;</button>
     <div class="modal-body">
-      <div class="modal-title">Measurement System Analysis and Process Capability Study</div>
-      <div class="modal-org">Independent project · Minitab · 2026</div>
-      <div class="modal-desc">Two public NIST datasets, one workflow: prove the gauge first, then confirm the process is stable, then judge capability.</div>
-      <div class="modal-grid">
-        <div class="modal-cat">
-          <h3>Gage R&amp;R</h3>
-          <ul>
-            <li>Crossed study on resistivity probes: 2.0% study variation, ndc 70</li>
-            <li>Probe effect significant, with one probe reading low (bias) and flagged for recalibration</li>
-            <li>One probe the noisiest, flagged for service</li>
-          </ul>
-        </div>
-        <div class="modal-cat">
-          <h3>SPC</h3>
-          <ul>
-            <li>Steel pins from 3 machines, 60 pins each, on X-bar and S charts</li>
-            <li>All machines in statistical control, no tests fired</li>
-            <li>Machine 3 spread alternated high and low between morning and afternoon subgroups, a start-up clue</li>
-          </ul>
-        </div>
-        <div class="modal-cat">
-          <h3>Capability</h3>
-          <ul>
-            <li>Machine 1: Cp 0.86, Cpk 0.83, centered but too wide</li>
-            <li>Machine 2: Cp 1.04, Cpk 0.33, off-center, 10 of 60 pins below the limit</li>
-            <li>Machine 3: Cp 0.53, Cpk 0.36, too much spread, 10 of 60 pins below the limit</li>
-          </ul>
-        </div>
-        <div class="modal-cat">
-          <h3>Takeaways</h3>
-          <ul>
-            <li>Accept the gauge before judging the parts</li>
-            <li>Separate a centering problem from a spread problem before acting</li>
-            <li>Six subgroups per machine, so the capability figures are preliminary</li>
-          </ul>
+      <div class="modal-title">Blind Supplier SPC and Gage R&amp;R Study<span class="p1-sub">Tesla Model 3 Rear Caliper Bracket &middot; P/N 8008212-00-A</span></div>
+      <div class="modal-org">Independent project &middot; Minitab, Python, SQL &middot; 2026</div>
+      <div class="modal-desc">Judged a supplier&rsquo;s bore gauge and machining process from their data alone, the way a supplier quality engineer would, and found every hidden process fault with its root cause.</div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Summary</div>
+        <p><strong>Part and feature:</strong> the 2X &Oslash;11 guide-pin bore on the Tesla Model 3 rear brake caliper bracket (OEM part 8008212-00-A, left hand), the bore the floating caliper slides in. Too tight and the brake drags; too loose and the caliper rattles.</p>
+        <p><strong>Data:</strong> one month of CNC reaming at a supplier, 12,800 parts in 320 hourly subgroups, from a Python supplier simulator. Random process faults were hidden and sealed with a SHA-256 hash before the analysis started. The data are simulated and the H8 tolerance (27 &micro;m) is my assumption, not Tesla&rsquo;s specification. Independent study, not affiliated with Tesla.</p>
+        <div class="results p1-results">
+          <div class="result-card"><div class="result-val">5 / 5</div><div class="result-lbl">Hidden faults found, correct root cause</div></div>
+          <div class="result-card"><div class="result-val">16.4%</div><div class="result-lbl">Gage R&amp;R, % of tolerance (ndc 6)</div></div>
+          <div class="result-card"><div class="result-val">1.22</div><div class="result-lbl">Ppk over the month (1.94 in week 1)</div></div>
         </div>
       </div>
-      <div class="modal-ctas"><a class="thesis-cta" href="https://www.itl.nist.gov/div898/handbook/" target="_blank" rel="noopener">Dataset source &rarr;</a></div>
+
+      <div class="modal-section emiss-feature-section">
+        <div class="modal-section-title">1 &middot; Gauge first: Gage R&amp;R</div>
+        <div class="emiss-feature-row">
+          <div class="emiss-feature-image p1-chart"><img src="images/p1-grr-sixpack.png" alt="Minitab Gage R&amp;R six-pack for the guide-pin bore gauge"></div>
+          <div class="emiss-feature-text">
+            <p>Crossed ANOVA study: 10 parts &times; 3 appraisers &times; 3 trials.</p>
+            <p><strong>16.4% of tolerance, 21.0% study variation, ndc 6:</strong> conditionally acceptable, so the gauge can separate parts.</p>
+            <p>Repeatability (14.9% of tolerance) is larger than reproducibility (6.9%), so the instrument itself is the main error. One appraiser reads about 0.5 &micro;m high.</p>
+            <p><strong>Action for the supplier:</strong> a higher-repeatability bore gauge (target below 10% of tolerance) and a check of that appraiser&rsquo;s method.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-section emiss-feature-section">
+        <div class="modal-section-title">2 &middot; Stability: control charts</div>
+        <div class="emiss-feature-row">
+          <div class="emiss-feature-image p1-chart"><img src="images/p1-xbar-r.jpg" alt="Minitab X-bar and R chart of bore 1 with limits from the first week"></div>
+          <div class="emiss-feature-text">
+            <p><strong>Classic X-bar and R</strong> (limits from week 1) flags hundreds of points. Its limits see only within-hour variation, so normal reamer wear looks like a special cause.</p>
+            <p><strong>Between/within chart</strong> gives realistic limits but still alarms on the wear trend, because wear makes consecutive means dependent.</p>
+            <p><strong>Wear-adjusted residual chart:</strong> regress subgroup means on parts since tool change and warm-up (fitted on week 1), then chart the residuals. This removes the wear trend and shows the real step changes.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-section emiss-feature-section">
+        <div class="modal-section-title">3 &middot; Capability</div>
+        <div class="emiss-feature-row">
+          <div class="emiss-feature-image p1-chart"><img src="images/p1-capability.png" alt="Minitab between/within capability report for bore 1, full month"></div>
+          <div class="emiss-feature-text">
+            <p>Capable short term: <strong>Ppk 1.94 / 1.69</strong> (bore 1 / bore 2) in week 1.</p>
+            <p>Over the full month: <strong>Ppk 1.22 / 1.25</strong>, below the 1.33 target. The gap is hour-to-hour variation from the special causes found below.</p>
+            <p>The gauge resolution (1 &micro;m) is coarse against a process sigma of about 2 &micro;m, so the data are discrete and fail the normality test. Capability is reported as an estimate.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">4 &middot; Findings, written blind, then scored</div>
+        <ul class="outcomes">
+          <li><span class="ot-tag">Logs</span><div class="ot-text"><strong>Reamer run past tool life</strong><em>2,338 parts vs 1,500 planned, found in the supplier&rsquo;s tool log (SQL)</em></div></li>
+          <li><span class="ot-tag">R chart</span><div class="ot-text"><strong>Hard casting lot</strong><em>Spread rises across the lot; lowest lot mean in the SQL lot summary</em></div></li>
+          <li><span class="ot-tag">Residual</span><div class="ot-text"><strong>Offset entry error at a tool change</strong><em>+6 &micro;m step that starts and ends exactly at tool changes</em></div></li>
+          <li><span class="ot-tag">By day</span><div class="ot-text"><strong>Pallet B fixture clamp</strong><em>Pallet B about 4 &micro;m larger on two days; invisible in the whole-month test</em></div></li>
+          <li><span class="ot-tag">Residual</span><div class="ot-text"><strong>Chipped reamer</strong><em>+5 &micro;m jump with higher spread until the next tool change</em></div></li>
+        </ul>
+        <p style="margin-top:1rem;"><strong>Result:</strong> 5 of 5 faults found with the correct cause, each window within one hour of the true start (seal verified). <strong>Takeaway:</strong> accept the gauge before any chart, chart residuals on a wear process, and read the charts together with the tool, lot and pallet logs.</p>
+        <div class="img-credit" style="padding-left:0;">Charts: original Minitab output on simulated data</div>
+      </div>
     </div>
   </div>
 </div>
